@@ -180,8 +180,20 @@ body {
     if (inApp) watch();
   }
 
-  iosBtn.addEventListener("click", function (e) { if (isIOS) { e.preventDefault(); openIOS(); } });
-  andBtn.addEventListener("click", function (e) { if (isAndroid) { e.preventDefault(); openAndroid(); } });
+  // ---- visit + tap counter (GoatCounter: no cookies, no personal data, counts only)
+  function gc(o) {
+    var t = 0;
+    (function send() {
+      if (window.goatcounter && window.goatcounter.count) { window.goatcounter.count(o); }
+      else if (t++ < 20) { setTimeout(send, 150); }
+    })();
+  }
+  gc({ path: "/square-eggs/" + src, title: "Visit \u00b7 " + src });
+  iosBtn.addEventListener("click", function () { gc({ path: "tap-appstore-" + src, title: "App Store tap \u00b7 " + src, event: true }); });
+  andBtn.addEventListener("click", function () { gc({ path: "tap-googleplay-" + src, title: "Google Play tap \u00b7 " + src, event: true }); });
+
+  iosBtn.addEventListener("click", function (e) { if (isIOS) { e.preventDefault(); setTimeout(openIOS, 120); } });
+  andBtn.addEventListener("click", function (e) { if (isAndroid) { e.preventDefault(); setTimeout(openAndroid, 120); } });
 
   // Apple asks for the App Store badge first in a lineup, so the order stays the same on every device
   if (!isIOS && !isAndroid) document.getElementById("qr").classList.add("show");
@@ -189,5 +201,9 @@ body {
   // No automatic store opening: the visitor sees the page first and taps the store badge themselves.
 })();
 </script>
+<script>
+  window.goatcounter = { no_onload: true };
+</script>
+<script data-goatcounter="https://mm4games.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
