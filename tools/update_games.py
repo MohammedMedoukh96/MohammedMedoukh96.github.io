@@ -5,7 +5,7 @@ games.json is the list the "More games" window of our games downloads. This scri
   * asks Apple's public lookup service for every app of the developer account
       - a new app is added to the list by itself (name, first sentence of its description, icon)
       - an app that is no longer on the App Store gets "iosLive": false
-      - the icon of every App Store app is saved next to the list (256 px PNG)
+      - the icon of every App Store app is saved next to the list (256 px PNG) when it changes
   * opens the Google Play page of every package in the list: "androidLive" is true when the page exists.
     Google has no public list of a developer's apps, so a NEW Android game needs its package typed once
     in games.json ("android": "com.MM4Games.something").
@@ -78,17 +78,20 @@ def main():
             game["iosLive"] = True
             art = app.get("artworkUrl512") or app.get("artworkUrl100") or ""
             if art:
-                try:
-                    _, png = fetch(re.sub(r"/\d+x\d+bb\.(jpg|png)$", "/256x256bb.png", art))
-                    if png[:8] == b"\x89PNG\r\n\x1a\n":
-                        path = os.path.join(ICONS, game["id"] + ".png")
-                        old = open(path, "rb").read() if os.path.exists(path) else b""
-                        if png != old:
+                # the address of the store picture changes when the icon changes; the downloaded bytes are not
+                # the same twice, so the address (not the file) decides whether there is a new icon
+                version = hashlib.sha1(art.encode()).hexdigest()[:8]
+                path = os.path.join(ICONS, game["id"] + ".png")
+                wanted = "%sassets/games/%s.png?v=%s" % (SITE, game["id"], version)
+                if game.get("icon") != wanted or not os.path.exists(path):
+                    try:
+                        _, png = fetch(re.sub(r"/\d+x\d+bb\.(jpg|png)$", "/256x256bb.png", art))
+                        if png[:8] == b"\x89PNG\r\n\x1a\n":
                             with open(path, "wb") as f:
                                 f.write(png)
-                        game["icon"] = "%sassets/games/%s.png?v=%s" % (SITE, game["id"], hashlib.sha1(png).hexdigest()[:8])
-                except Exception as e:  # noqa: BLE001
-                    print("icon of %s: %s" % (game["id"], e))
+                            game["icon"] = wanted
+                    except Exception as e:  # noqa: BLE001
+                        print("icon of %s: %s" % (game["id"], e))
         for ios, game in by_ios.items():
             if ios not in seen and game.get("iosLive"):
                 game["iosLive"] = False
