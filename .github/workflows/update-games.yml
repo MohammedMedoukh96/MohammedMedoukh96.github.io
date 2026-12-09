@@ -1,0 +1,39 @@
+name: Update the MM4Games list of games
+
+# Keeps MM4Games/games.json (the "More games" list inside our games) in step with the App Store and Google Play.
+on:
+  schedule:
+    - cron: "17 3 * * *"   # every day, 07:17 in Dubai
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "tools/update_games.py"
+      - ".github/workflows/update-games.yml"
+      - "MM4Games/games.json"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-games
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the stores
+        run: python3 tools/update_games.py
+      - name: Save changes
+        run: |
+          if [ -n "$(git status --porcelain MM4Games)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add MM4Games/games.json MM4Games/assets/games
+            git commit -m "Update the games list from the stores"
+            git push
+          else
+            echo "Nothing to save."
+          fi
