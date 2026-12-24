@@ -11,6 +11,7 @@ games.json is the list the "More games" window of our games downloads. This scri
     in games.json ("android": "com.MM4Games.something").
   * never removes an entry, and changes nothing when a store cannot be reached.
 
+"iconHoldUntilVersion": "2.0.0" keeps a hand-made icon until the App Store shows that version.
 Edit by hand any time: "tag" (the line under the name), "name", "android", and "hidden": true to hide a game.
 """
 import hashlib, json, os, re, sys, urllib.error, urllib.request
@@ -77,7 +78,16 @@ def main():
                 print("App Store: new game added:", game["name"])
             game["iosLive"] = True
             art = app.get("artworkUrl512") or app.get("artworkUrl100") or ""
-            if art:
+            hold = game.get("iconHoldUntilVersion")
+            if hold:
+                # a new icon was put here by hand before its update is live; keep it until the App Store
+                # shows that version, then drop the hold so the icon follows the store again
+                def _v(x):
+                    return [int(n) for n in re.findall(r"\d+", x or "")]
+                if _v(app.get("version")) >= _v(hold):
+                    del game["iconHoldUntilVersion"]
+                    hold = None
+            if art and not hold:
                 # the address of the store picture changes when the icon changes; the downloaded bytes are not
                 # the same twice, so the address (not the file) decides whether there is a new icon
                 version = hashlib.sha1(art.encode()).hexdigest()[:8]

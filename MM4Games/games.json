@@ -20,15 +20,16 @@
       "id": "scraper-cars-tower",
       "name": "Scraper Cars Tower",
       "tag": {
-        "en": "Build the tallest tower of cars, one well-timed tap at a time!",
-        "ar": "ابنِ أعلى برج من السيارات بلمسة في الوقت المناسب!"
+        "en": "Drop scrap cars from the crane, stack them just right and build a huge tower!",
+        "ar": "أسقِط سيارات الخردة من الرافعة، رُصّها بدقة وابنِ أعلى برج!"
       },
-      "icon": "https://mohammedmedoukh96.github.io/MM4Games/assets/games/scraper-cars-tower.png?v=e0faaf23",
+      "icon": "https://mohammedmedoukh96.github.io/MM4Games/assets/games/scraper-cars-tower.png?v=70d642ff",
       "ios": "6743801776",
       "iosLive": true,
       "android": "com.MM4Games.ScraperCarsTower",
       "androidLive": true,
-      "hidden": false
+      "hidden": false,
+      "iconHoldUntilVersion": "2.0.0"
     },
     {
       "id": "meros-bunny",
