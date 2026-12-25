@@ -116,6 +116,7 @@
     background: var(--coral); color: var(--white); border: 3px solid var(--white); border-radius: 999px; padding: 6px 14px 5px;
     box-shadow: 0 4px 0 var(--coral-deep), 0 8px 14px rgba(10, 14, 48, 0.2); font: 400 15px/1.1 var(--title); letter-spacing: 1px;
   }
+  .card:not(.featured):has(.label) { padding-top: 30px; }   /* room for the label on a small card */
   .label:lang(ar) { font: 800 16px/1.2 var(--ar-title); letter-spacing: 0; transform: rotate(-3deg); padding: 4px 14px 6px; }
   .badges { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 2px; }
   .badges { justify-content: center; }  /* every card: store badges centred */
