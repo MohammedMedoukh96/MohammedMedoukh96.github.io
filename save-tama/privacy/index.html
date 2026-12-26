@@ -16,102 +16,142 @@
 @font-face{font-family:"LuckiestGuy";src:url("fonts/luckiest-guy.woff2") format("woff2");font-display:swap}
 @font-face{font-family:"BalooAr";src:url("fonts/baloo-ar.woff2") format("woff2");font-weight:800;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
 @font-face{font-family:"BalooAr";src:url("fonts/baloo-latin.woff2") format("woff2");font-weight:800;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
-:root{--ink:#2b2233;--purple:#3b1d5e;--soft:#5d5168;--red:#f04b59;--red-deep:#a92038;--mint:#b9ecdc;--mint-2:#c9f2e5;--paper:#fffaf0;--line:#f0dfbf;--link:#6a2fb5;color-scheme:light}
+:root{--ink:#2b2233;--purple:#3b1d5e;--red:#ff5a63;--red-2:#d93149;--red-3:#a92038;--mint:#b9ecdc;--mint-2:#c9f2e5;--wood:#e3b283;--wood-2:#cf9a69;--paper:#fff8e8;--link:#6a2fb5;
+  --title:"LuckiestGuy",Impact,sans-serif;--title-ar:"BalooAr",Tahoma,sans-serif;color-scheme:light}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;background:#dda878}
-body{margin:0;color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Arabic",Tahoma,sans-serif;
-  background:repeating-linear-gradient(90deg,var(--mint) 0 44px,var(--mint-2) 44px 88px)}
-header{padding:20px 16px 0;text-align:center}
+html{-webkit-text-size-adjust:100%;background:var(--wood);scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Arabic",Tahoma,sans-serif}
 h1{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.logo{width:min(78%,330px);height:auto;display:block;margin:0 auto;overflow:visible}
-.tag{display:inline-block;margin:14px 0 0;padding:9px 26px 7px;border-radius:16px;background:linear-gradient(180deg,#ff6f78,var(--red));color:#fff;border:3px solid var(--ink);box-shadow:0 5px 0 var(--red-deep),0 8px 0 var(--ink);
-  font:400 clamp(21px,4.6vw,28px)/1.25 "LuckiestGuy",Impact,sans-serif;letter-spacing:.03em;text-shadow:0 2px 0 var(--ink)}
-.tag [lang="ar"]{font:800 clamp(21px,4.6vw,28px)/1.3 "BalooAr",Tahoma,sans-serif;letter-spacing:0;text-shadow:none}
-.updated{margin:20px 0 0;color:var(--purple);font-size:15px;font-weight:600}
-.lang{display:flex;gap:10px;justify-content:center;margin:12px 0 0}
-.lang button{font:inherit;font-weight:700;cursor:pointer;min-height:44px;padding:8px 22px;border-radius:14px;border:3px solid var(--ink);background:#fff;color:var(--ink);box-shadow:0 4px 0 var(--ink)}
-.lang button[aria-pressed="true"]{background:#ffc93c}
-.lang button:focus-visible,a:focus-visible{outline:3px solid var(--purple);outline-offset:3px}
-.tama{position:relative;display:block;width:190px;height:auto;margin:18px auto -14px}
-main{padding:0 16px 40px;background:linear-gradient(180deg,#fff7e6 0 12px,#dda878 12px)}
-.sheet{max-width:820px;margin:0 auto;background:var(--paper);border:4px solid var(--ink);border-radius:26px;box-shadow:0 8px 0 var(--ink);padding:8px clamp(18px,4.8vw,42px) 30px;position:relative}
-section{padding-top:22px;scroll-margin-top:8px}
-section.lead p{font-size:18px}
-h2,.tag{text-transform:uppercase}
-h2{margin:0 0 6px;color:var(--red-deep);font:400 clamp(21px,4.6vw,26px)/1.25 "LuckiestGuy",Impact,sans-serif;letter-spacing:.02em}
-[lang="ar"] h2{font:800 clamp(22px,4.8vw,27px)/1.4 "BalooAr",Tahoma,sans-serif;letter-spacing:0}
+/* the room */
+header{position:relative;overflow:hidden;text-align:center;height:660px;background:repeating-linear-gradient(90deg,var(--mint) 0 44px,var(--mint-2) 44px 88px)}
+.room{position:absolute;left:50%;bottom:0;width:1600px;height:660px;transform:translateX(-50%);display:block;overflow:visible}
+.top{position:relative;z-index:2;padding:18px 16px 0}
+.logo{width:min(80%,340px);height:auto;display:block;margin:0 auto;animation:drop .7s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes drop{from{transform:translateY(-60px) scale(.9);opacity:0}}
+.lang{display:flex;gap:12px;justify-content:center;margin:14px 0 0}
+.lang button{font:800 17px/1.2 var(--title-ar);cursor:pointer;min-height:46px;min-width:112px;padding:7px 20px 5px;border-radius:15px;border:3px solid var(--ink);background:linear-gradient(180deg,#fff,#e9edf7);color:var(--ink);box-shadow:0 5px 0 #a9b2c9,0 8px 0 var(--ink)}
+.lang button[aria-pressed="true"]{color:#fff;background:linear-gradient(180deg,#5fe0b8,#2fc596);box-shadow:0 5px 0 #1d8f6c,0 8px 0 var(--ink);text-shadow:0 2px 0 var(--ink),0 0 3px var(--ink)}
+.lang button:active{transform:translateY(4px)}
+.lang button:focus-visible,a:focus-visible,.tama:focus-visible{outline:3px solid var(--purple);outline-offset:4px;border-radius:12px}
+.tama{position:absolute;z-index:2;left:50%;bottom:62px;width:232px;height:232px;margin-left:-116px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transform-origin:50% 95%;animation:breathe 3.4s ease-in-out infinite}
+.tama img{position:absolute;inset:0;width:100%;height:100%}
+.tama .blink{opacity:0;animation:blink 4.6s linear infinite}
+.tama .happy{opacity:0}
+.tama.joy .idle,.tama.joy .blink{visibility:hidden}
+.tama.joy .happy{opacity:1}
+.tama.joy{animation:hop .5s ease-out 2}
+@keyframes breathe{50%{transform:scale(1.012,.985)}}
+@keyframes blink{0%,95.900%{opacity:0}96%,99%{opacity:1}99.100%,100%{opacity:0}}
+@keyframes hop{40%{transform:translateY(-26px) scale(.98,1.03)}80%{transform:scale(1.04,.95)}}
+/* the panel, like the game's own windows */
+main{position:relative;padding:56px 16px 0;background:var(--floor)}
+:root{--floor:repeating-linear-gradient(180deg,transparent 0 77px,var(--wood-2) 77px 80px),repeating-linear-gradient(90deg,transparent 0 317px,rgba(190,132,86,.45) 317px 320px),var(--wood)}
+.sheet{position:relative;max-width:800px;margin:0 auto;padding:62px clamp(10px,3vw,26px) 26px;background:var(--paper);border:4px solid var(--ink);border-radius:30px;box-shadow:inset 0 0 0 5px #ffe3a8,0 9px 0 #b98a4a,0 13px 0 var(--ink)}
+.ribbon{position:absolute;z-index:1;top:-34px;left:50%;transform:translateX(-50%);width:min(88%,470px);height:78px;color:#fff}
+.ribbon span{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#ff8a8f 0 10%,var(--red) 10% 86%,var(--red-2) 86%);border:4px solid var(--ink);border-radius:14px}
+.ribbon::before,.ribbon::after{content:"";position:absolute;z-index:-1;top:18px;width:52px;height:66px;background:var(--red-3);border:4px solid var(--ink)}
+.ribbon::before{left:-30px;border-radius:6px 0 0 6px}.ribbon::after{right:-30px;border-radius:0 6px 6px 0}
+.ribbon span{font:400 clamp(25px,6.4vw,38px)/1 var(--title);letter-spacing:.03em;text-transform:uppercase;padding-top:6px;-webkit-text-stroke:6px var(--ink);paint-order:stroke fill}
+.ribbon span[lang="ar"]{font:800 clamp(27px,7vw,38px)/1.2 var(--title-ar);letter-spacing:0;padding:0 0 6px;-webkit-text-stroke:0;text-shadow:2px 0 var(--ink),-2px 0 var(--ink),0 2px var(--ink),0 -2px var(--ink),1.500px 1.500px var(--ink),-1.500px 1.500px var(--ink),1.500px -1.500px var(--ink),-1.500px -1.500px var(--ink),0 4px var(--ink)}
+.updated{margin:0 0 4px;text-align:center;color:#6b5a48;font-size:15px;font-weight:600}
+section{margin:14px 0 0;padding:16px clamp(14px,3vw,24px) 14px;background:#fff;border:3px solid #f1dcb2;border-radius:22px;scroll-margin-top:12px}
+section.lead{background:none;border:0;padding-bottom:0;margin-top:0}
+section.lead>p{font-size:18px}
+h2{display:flex;align-items:center;gap:13px;margin:0 0 8px;color:var(--purple);font:400 clamp(20px,4.6vw,25px)/1.2 var(--title);letter-spacing:.02em;text-transform:uppercase}
+article[lang="ar"] h2{text-transform:none;font:800 clamp(21px,4.8vw,26px)/1.35 var(--title-ar);letter-spacing:0}
+article[lang="en"] h2>span:last-child{padding-top:5px}
+.ic{flex:none;width:46px;height:46px;display:grid;place-items:center;border:3px solid var(--ink);border-radius:14px;box-shadow:0 4px 0 var(--d),0 6px 0 var(--ink);background:linear-gradient(180deg,var(--l),var(--c))}
+.ic svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2.400;stroke-linecap:round;stroke-linejoin:round}
+.r{--l:#ff8a8f;--c:#ff5a63;--d:#b52a40}.g{--l:#6fe3c0;--c:#34c79b;--d:#1d8f6c}.b{--l:#6cc4ff;--c:#2f97f0;--d:#1c62ad}.y{--l:#ffd970;--c:#ffb01f;--d:#b8700c}.y svg{stroke:var(--ink)}
 p{margin:10px 0}
-ul{margin:10px 0;padding-inline-start:24px}
-li{margin:8px 0}
-li::marker{color:var(--red)}
-.short{margin:18px 0 0;padding:6px 20px;border-radius:18px;background:#dff6ee;border:3px solid #8fd8c1}
+ul{margin:10px 0;padding:0;list-style:none}
+li{position:relative;margin:9px 0;padding-inline-start:32px}
+li::before{content:"";position:absolute;inset-inline-start:0;top:.32em;width:20px;height:20px;background:url("paw.svg") center/contain no-repeat}
+.short{margin:16px 0 6px;padding:10px 20px 8px;border-radius:20px;background:#dff6ee;border:3px solid var(--ink);box-shadow:0 5px 0 #7fcbb3,0 8px 0 var(--ink)}
+.short p{margin:4px 0;font:800 21px/1.4 var(--title-ar);color:#14664c}
+.short li{font-weight:600}
 a{color:var(--link);font-weight:600;overflow-wrap:anywhere}
-article[lang="ar"]{direction:rtl;text-align:right;line-height:1.9}
+article[lang="ar"]{direction:rtl;text-align:right;line-height:1.85}
 [hidden]{display:none!important}
-footer{padding:0 16px 40px;text-align:center;font-size:15px;background:#dda878;color:var(--ink)}
-footer p{margin:0} footer a{color:var(--ink)}
+footer{padding:52px 16px 34px;text-align:center;font-size:15px;background:var(--floor)}
+footer .pots{display:block;width:min(86%,330px);height:auto;margin:0 auto}
+footer p{display:inline-block;margin:0;padding:9px 20px;background:var(--paper);border:3px solid var(--ink);border-radius:18px}
+@media (max-width:600px){header{height:590px}.room{height:590px}.tama{width:206px;height:206px;margin-left:-103px;bottom:56px}.ribbon::before{left:-20px}.ribbon::after{right:-20px}.ribbon{width:82%}main{padding-inline:10px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.logo,.tama,.tama .blink,.tama.joy{animation:none}}
 </style>
 </head>
 <body>
 <header>
   <h1>Save Tama - Privacy Policy</h1>
+  <svg class="room" viewBox="0 0 1600 660" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="none"><path d="M-2000 505h5600" stroke="#fff7e6" stroke-width="14"/></g>
+<rect x="-2000" y="512" width="5600" height="148" fill="#e3b283"/><path d="M-2000 560h5600M-2000 610h5600" stroke="#cf9a69" stroke-width="3"/><path d="M130 512v48M470 512v48M1010 512v48M1390 512v48M300 560v50M1180 560v50M90 610v50M620 610v50M980 610v50M1460 610v50" stroke="#cf9a69" stroke-width="3"/>
+<g><rect x="640" y="205" width="320" height="215" rx="8" fill="#fffdf2" /><rect x="656" y="220" width="288" height="185" fill="#bfe8fb"/><circle cx="905" cy="258" r="24" fill="#fff3a8"/><path d="M656 405v-52q60-52 130-14t158-24v90z" fill="#a9dfa0"/><path d="M800 220v185M656 312h288" stroke="#fffdf2" stroke-width="12"/>
+<path d="M612 196h66q6 130-24 262h-62q28-130 20-262zM988 196h-66q-6 130 24 262h62q-28-130-20-262z" fill="#f7bcb2"/><path d="M640 196q8 130-16 262M960 196q-8 130 16 262" stroke="#eda598" stroke-width="5" fill="none"/><rect x="590" y="184" width="420" height="16" rx="8" fill="#d9ae7c"/></g>
+<g><rect x="330" y="150" width="150" height="130" rx="8" fill="#e5cfa3"/><rect x="346" y="166" width="118" height="98" fill="#fbf7e8"/><path d="M405 246s-30-18-30-38a16 16 0 0 1 30-8 16 16 0 0 1 30 8c0 20-30 38-30 38z" fill="#f5a7a3"/></g>
+<g><rect x="1110" y="140" width="130" height="130" rx="20" fill="#e5cfa3"/><circle cx="1175" cy="205" r="50" fill="#fbf7e8"/><path d="M1175 172v35h24" stroke="#6d675c" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g><path d="M1080 540v-120a34 34 0 0 1 34-34h330a34 34 0 0 1 34 34v120z" fill="#f4aea6"/><rect x="1050" y="440" width="70" height="106" rx="28" fill="#ee9a94"/><rect x="1438" y="440" width="70" height="106" rx="28" fill="#ee9a94"/><rect x="1112" y="462" width="166" height="70" rx="18" fill="#f9c3bb"/><rect x="1280" y="462" width="166" height="70" rx="18" fill="#f9c3bb"/></g>
+<g><path d="M250 545V330" stroke="#c9a06d" stroke-width="10"/><ellipse cx="250" cy="546" rx="52" ry="11" fill="#c9a06d"/><path d="M205 250h90l34 92H171z" fill="#ffe08a"/></g>
+<g transform="translate(395 470)"><path d="M-34 20h68l-9 58h-50z" fill="#ff9a6b"/><path d="M0 20C-50-10-44-60-36-74-10-56 0-20 0 20zM0 20C50-10 44-60 36-74 10-56 0-20 0 20zM0 20C-16-30-8-80 0-100 8-80 16-30 0 20z" fill="#6fcb8f"/></g>
+<ellipse cx="800" cy="596" rx="190" ry="42" fill="#8f5fd6" stroke="#2b2233" stroke-width="4"/><ellipse cx="800" cy="594" rx="158" ry="32" fill="#b58af0"/><ellipse cx="800" cy="593" rx="122" ry="23" fill="#fff0cf"/><ellipse cx="800" cy="592" rx="82" ry="14" fill="#ffb5a8"/></svg>
+  <div class="top">
     <img class="logo" src="logo.webp" width="800" height="512" alt="Save Tama">
-  <div class="tag"><span data-en>Privacy Policy</span><span data-ar hidden lang="ar">سياسة الخصوصية</span></div>
-  <p class="updated"><span data-en>Last updated: 26 December 2026</span><span data-ar hidden lang="ar">آخر تحديث: 26 ديسمبر 2026</span></p>
-  <div class="lang" role="group" aria-label="Language">
-    <button type="button" id="btn-en" aria-pressed="true">English</button>
-    <button type="button" id="btn-ar" aria-pressed="false" lang="ar">العربية</button>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="btn-en" aria-pressed="true">English</button>
+      <button type="button" id="btn-ar" aria-pressed="false" lang="ar">العربية</button>
+    </div>
   </div>
-  <img class="tama" src="tama.svg" width="1024" height="1024" alt="">
+  <button type="button" class="tama" id="tama" aria-label="Tama"><img class="idle" src="tama.svg" alt=""><img class="blink" src="tama-blink.svg" alt=""><img class="happy" src="tama-happy.svg" alt=""></button>
 </header>
 <main>
   <div class="sheet">
+<div class="ribbon"><span data-en>Privacy Policy</span><span data-ar hidden lang="ar">سياسة الخصوصية</span></div>
+<p class="updated"><span data-en>Last updated: 26 December 2026</span><span data-ar hidden lang="ar">آخر تحديث: 26 ديسمبر 2026</span></p>
 <article id="en" lang="en">
 <section id="lead" class="lead">
 <p>Save Tama ("the game") is made by MM4Games (Mohammed Medoukh) ("we", "us"). This policy explains what information the game uses, why, and the choices you have. Questions? Write to us at <a href="mailto:mm4games2020@gmail.com" dir="ltr">mm4games2020@gmail.com</a>.</p><div class="short"><p><strong>The short version</strong></p><ul><li>No ads, no purchases and no account.</li><li>No analytics or advertising services.</li><li>Your progress is saved on your device. We never see it.</li></ul></div>
 </section>
 <section id="device">
-<h2>1. Information saved on your device</h2>
+<h2><span class="ic b" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg></span><span>1. Information saved on your device</span></h2>
 <p>Your progress (levels and stars), your fish and pens, and your settings (sound, music and vibration) are saved in a file on your device. The game does not send this file to us, and we cannot see it.</p><p>If backup is turned on for your phone, your phone may keep a copy of this file in your own Google or Apple account. That copy belongs to you, and we have no access to it.</p>
 </section>
 <section id="not-collected">
-<h2>2. Information we don't collect</h2>
+<h2><span class="ic r" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.6"/><path d="M4 20L20 4"/></svg></span><span>2. Information we don't collect</span></h2>
 <p>The game does not ask for your name, age, email address or any other personal information. It does not use your camera, microphone, contacts, photos, location or advertising ID. It has no leaderboard, chat or other online features.</p>
 </section>
 <section id="engine">
-<h2>3. The Unity engine and app permissions</h2>
+<h2><span class="ic g" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.500"/></svg></span><span>3. The Unity engine and app permissions</span></h2>
 <p>The game is built with the Unity engine, made by Unity Technologies. The engine may send Unity basic technical information, such as your device model, operating system version, a random installation ID, and error or performance details. As with any internet connection, Unity would also see your IP address. This helps Unity keep its engine working well. We do not use it to identify you, and we do not add your progress or anything about you to it. Unity explains how it handles information here: <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy" dir="ltr">https://unity.com/legal/game-player-and-app-user-privacy-policy</a></p><p>On Android the game has two permissions: internet access, which comes with the software it is built with, and vibration, which you can turn off in Settings.</p>
 </section>
 <section id="ads">
-<h2>4. Ads and purchases</h2>
+<h2><span class="ic y" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10v4h3l7 4V6l-7 4z"/><path d="M17.500 9.500l4 5M21.500 9.500l-4 5"/></svg></span><span>4. Ads and purchases</span></h2>
 <p>The game has no ads and nothing to buy with real money. We do not sell your personal information or share it for advertising.</p>
 </section>
 <section id="children">
-<h2>5. Children</h2>
+<h2><span class="ic r" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-8-4.700-8-10.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 8 2.500C20 15.300 12 20 12 20z"/></svg></span><span>5. Children</span></h2>
 <p>Save Tama is made for a general audience and is not aimed at children. We do not knowingly collect personal information from children. If you believe a child has sent us personal information, for example by email, contact us and we will delete it.</p>
 </section>
 <section id="delete-data">
-<h2>6. Deleting your data</h2>
+<h2><span class="ic b" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></span><span>6. Deleting your data</span></h2>
 <ul><li>Uninstalling the game removes everything it saved on your device.</li><li>On Android you can also keep the game and erase its data: open your phone's Settings &gt; Apps &gt; Save Tama &gt; Storage &gt; Clear data. The exact names can differ between phones.</li><li>If your phone keeps backups, you can delete them in your Google or Apple account settings.</li><li>If you have written to us, ask us at <a href="mailto:mm4games2020@gmail.com" dir="ltr">mm4games2020@gmail.com</a> to delete your messages and we will do it within 30 days.</li></ul>
 </section>
 <section id="retention">
-<h2>7. How long we keep data</h2>
+<h2><span class="ic y" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/></svg></span><span>7. How long we keep data</span></h2>
 <p>Data on your device stays there until you delete it. We hold no game data about you. If you email us, we see your address and what you wrote. We use them only to reply, and keep them no longer than we need to help you.</p>
 </section>
 <section id="security">
-<h2>8. Security</h2>
+<h2><span class="ic g" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.500 7.500-8 9-4.500-1.500-8-4-8-9V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></svg></span><span>8. Security</span></h2>
 <p>We do not run any servers for this game, so there is no player database of ours that could leak. Your progress is protected by the security of your own device.</p>
 </section>
 <section id="rights">
-<h2>9. Your rights</h2>
+<h2><span class="ic b" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 7h14M5 7l-2.500 6h5zM19 7l-2.500 6h5z"/></svg></span><span>9. Your rights</span></h2>
 <p>Depending on where you live (for example in the EU, the UK, California or other US states), you may have the right to access, correct or delete your personal information, and to object to or limit how it is used. Since your game data is only on your device, it is already in your hands. For anything else, write to <a href="mailto:mm4games2020@gmail.com" dir="ltr">mm4games2020@gmail.com</a>.</p>
 </section>
 <section id="changes">
-<h2>10. Changes to this policy</h2>
+<h2><span class="ic y" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.500-5.800M20 3v5h-5"/></svg></span><span>10. Changes to this policy</span></h2>
 <p>If the game changes in a way that affects your privacy, for example a new online feature, we will update this page and the date at the top.</p>
 </section>
 <section id="contact">
-<h2>11. Contact</h2>
+<h2><span class="ic r" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="M3.500 7l8.500 6.500L20.500 7"/></svg></span><span>11. Contact</span></h2>
 <p>MM4Games (Mohammed Medoukh) - <a href="mailto:mm4games2020@gmail.com" dir="ltr">mm4games2020@gmail.com</a></p>
 </section>
 </article>
@@ -120,55 +160,63 @@ footer p{margin:0} footer a{color:var(--ink)}
 <p>لعبة Save Tama («اللعبة») من إنتاج MM4Games (محمد مدوخ) («نحن»). تشرح هذه السياسة ما المعلومات التي تستخدمها اللعبة ولماذا، وما الخيارات المتاحة لك. للاستفسار راسلنا على <a href="mailto:mm4games2020@gmail.com" dir="ltr">mm4games2020@gmail.com</a>.</p><div class="short"><p><strong>باختصار</strong></p><ul><li>لا إعلانات ولا مشتريات ولا حساب.</li><li>لا خدمات تحليلات ولا خدمات إعلانية.</li><li>تقدّمك محفوظ على جهازك، ولا نراه أبدًا.</li></ul></div>
 </section>
 <section id="device">
-<h2>1. المعلومات المحفوظة على جهازك</h2>
+<h2><span class="ic b" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg></span><span>1. المعلومات المحفوظة على جهازك</span></h2>
 <p>يُحفظ تقدّمك (المراحل والنجوم)، وأسماكك وأقلامك، وإعداداتك (الأصوات والموسيقى والاهتزاز) في ملف على جهازك. لا ترسل اللعبة هذا الملف إلينا، ولا نستطيع رؤيته.</p><p>إذا كان النسخ الاحتياطي مفعّلًا في هاتفك، فقد يحتفظ الهاتف بنسخة من هذا الملف في حسابك أنت لدى Google أو Apple. هذه النسخة ملكك، ولا يمكننا الوصول إليها.</p>
 </section>
 <section id="not-collected">
-<h2>2. معلومات لا نجمعها</h2>
+<h2><span class="ic r" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.6"/><path d="M4 20L20 4"/></svg></span><span>2. معلومات لا نجمعها</span></h2>
 <p>لا تطلب اللعبة اسمك أو عمرك أو بريدك الإلكتروني أو أي معلومات شخصية أخرى. ولا تستخدم الكاميرا أو الميكروفون أو جهات الاتصال أو الصور أو الموقع أو المعرّف الإعلاني. وليس فيها لوحة متصدرين ولا محادثة ولا أي ميزات أخرى عبر الإنترنت.</p>
 </section>
 <section id="engine">
-<h2>3. محرك Unity وأذونات التطبيق</h2>
+<h2><span class="ic g" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.500"/></svg></span><span>3. محرك Unity وأذونات التطبيق</span></h2>
 <p>اللعبة مبنية بمحرك Unity الذي تصنعه شركة Unity Technologies. قد يرسل المحرك إلى Unity معلومات تقنية أساسية، مثل طراز جهازك، وإصدار نظام التشغيل، ومعرّف تثبيت عشوائي، وتفاصيل الأخطاء أو الأداء. وكما في أي اتصال بالإنترنت، يظهر لها أيضًا عنوان IP لجهازك. يساعد ذلك Unity على إبقاء محركها يعمل جيدًا. لا نستخدم هذه المعلومات لمعرفة هويتك، ولا نضيف إليها تقدّمك أو أي شيء عنك. تشرح Unity طريقة تعاملها مع المعلومات هنا: <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy" dir="ltr">https://unity.com/legal/game-player-and-app-user-privacy-policy</a></p><p>للعبة على أندرويد إذنان: الاتصال بالإنترنت، ويأتي مع البرمجيات التي بُنيت بها، والاهتزاز، ويمكنك إيقافه من الإعدادات.</p>
 </section>
 <section id="ads">
-<h2>4. الإعلانات والمشتريات</h2>
+<h2><span class="ic y" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10v4h3l7 4V6l-7 4z"/><path d="M17.500 9.500l4 5M21.500 9.500l-4 5"/></svg></span><span>4. الإعلانات والمشتريات</span></h2>
 <p>لا توجد في اللعبة إعلانات، ولا شيء يُشترى بمال حقيقي. لا نبيع معلوماتك الشخصية ولا نشاركها لأغراض إعلانية.</p>
 </section>
 <section id="children">
-<h2>5. الأطفال</h2>
+<h2><span class="ic r" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-8-4.700-8-10.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 8 2.500C20 15.300 12 20 12 20z"/></svg></span><span>5. الأطفال</span></h2>
 <p>لعبة Save Tama مصنوعة لعموم الجمهور وليست موجّهة للأطفال. لا نجمع عن علم معلومات شخصية من الأطفال. إذا اعتقدت أن طفلًا أرسل إلينا معلومات شخصية، بالبريد مثلًا، فراسلنا وسنحذفها.</p>
 </section>
 <section id="delete-data">
-<h2>6. حذف بياناتك</h2>
+<h2><span class="ic b" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></span><span>6. حذف بياناتك</span></h2>
 <ul><li>إزالة اللعبة تحذف كل ما حفظته على جهازك.</li><li>على أندرويد يمكنك أيضًا مسح بيانات اللعبة مع إبقائها: من إعدادات الهاتف &gt; التطبيقات &gt; Save Tama &gt; التخزين &gt; مسح البيانات. قد تختلف الأسماء قليلًا بين الهواتف.</li><li>إذا كان هاتفك يحتفظ بنسخ احتياطية، يمكنك حذفها من إعدادات حسابك لدى Google أو Apple.</li><li>إذا كنت قد راسلتنا، فاطلب حذف رسائلك على <a href="mailto:mm4games2020@gmail.com" dir="ltr">mm4games2020@gmail.com</a> وسنحذفها خلال 30 يومًا.</li></ul>
 </section>
 <section id="retention">
-<h2>7. مدة الاحتفاظ بالبيانات</h2>
+<h2><span class="ic y" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/></svg></span><span>7. مدة الاحتفاظ بالبيانات</span></h2>
 <p>تبقى البيانات على جهازك حتى تحذفها. لا نحتفظ بأي بيانات لعب عنك. إذا راسلتنا بالبريد فسنرى عنوانك وما كتبته، ونستخدمهما للرد عليك فقط، ولا نحتفظ بهما أكثر مما يلزم لمساعدتك.</p>
 </section>
 <section id="security">
-<h2>8. الأمان</h2>
+<h2><span class="ic g" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.500 7.500-8 9-4.500-1.500-8-4-8-9V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></svg></span><span>8. الأمان</span></h2>
 <p>لا نشغّل أي خوادم لهذه اللعبة، فلا توجد لدينا قاعدة بيانات للاعبين يمكن أن تتسرّب. تقدّمك محمي بحماية جهازك نفسه.</p>
 </section>
 <section id="rights">
-<h2>9. حقوقك</h2>
+<h2><span class="ic b" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 7h14M5 7l-2.500 6h5zM19 7l-2.500 6h5z"/></svg></span><span>9. حقوقك</span></h2>
 <p>بحسب مكان إقامتك (مثل الاتحاد الأوروبي أو المملكة المتحدة أو كاليفورنيا أو ولايات أمريكية أخرى) قد يكون لك الحق في الوصول إلى معلوماتك الشخصية أو تصحيحها أو حذفها، أو الاعتراض على استخدامها أو تقييده. وبما أن بيانات لعبك موجودة على جهازك فقط، فهي بين يديك أصلًا. ولأي أمر آخر راسلنا على <a href="mailto:mm4games2020@gmail.com" dir="ltr">mm4games2020@gmail.com</a>.</p>
 </section>
 <section id="changes">
-<h2>10. التغييرات على هذه السياسة</h2>
+<h2><span class="ic y" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.500-5.800M20 3v5h-5"/></svg></span><span>10. التغييرات على هذه السياسة</span></h2>
 <p>إذا تغيّرت اللعبة بما يؤثر على خصوصيتك، كإضافة ميزة عبر الإنترنت، فسنحدّث هذه الصفحة والتاريخ في أعلاها.</p>
 </section>
 <section id="contact">
-<h2>11. التواصل</h2>
+<h2><span class="ic r" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="M3.500 7l8.500 6.500L20.500 7"/></svg></span><span>11. التواصل</span></h2>
 <p>MM4Games (محمد مدوخ) - <a href="mailto:mm4games2020@gmail.com" dir="ltr">mm4games2020@gmail.com</a></p>
 </section>
 </article>
   </div>
 </main>
 <footer>
+  <svg class="pots" viewBox="0 0 330 130" aria-hidden="true"><g transform="translate(52 0)"><path d="M0 92V34a13 13 0 0 1 26 0v58zM0 72h-7a9 9 0 0 1-9-9V52M26 64h7a9 9 0 0 0 9-9V44" fill="none" stroke="#2b2233" stroke-width="17" stroke-linecap="round"/><path d="M0 72h-7a9 9 0 0 1-9-9V52M26 64h7a9 9 0 0 0 9-9V44" fill="none" stroke="#3fbf6c" stroke-width="10" stroke-linecap="round"/><path d="M0 92V34a13 13 0 0 1 26 0v58z" fill="#3fbf6c" stroke="#3fbf6c" stroke-width="8"/><path d="M6 40v44M20 40v44" stroke="#2a9150" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 8"/><circle cx="13" cy="19" r="6" fill="#ff5a63" stroke="#2b2233" stroke-width="3"/><path d="M-9 90h44l-5 34h-34z" fill="#ff8a5c" stroke="#2b2233" stroke-width="4" stroke-linejoin="round"/><path d="M-13 86h52v12h-52z" fill="#ffa57e" stroke="#2b2233" stroke-width="4" stroke-linejoin="round"/></g><g transform="translate(152 0)"><path d="M0 92V34a13 13 0 0 1 26 0v58zM0 72h-7a9 9 0 0 1-9-9V52M26 64h7a9 9 0 0 0 9-9V44" fill="none" stroke="#2b2233" stroke-width="17" stroke-linecap="round"/><path d="M0 72h-7a9 9 0 0 1-9-9V52M26 64h7a9 9 0 0 0 9-9V44" fill="none" stroke="#3fbf6c" stroke-width="10" stroke-linecap="round"/><path d="M0 92V34a13 13 0 0 1 26 0v58z" fill="#3fbf6c" stroke="#3fbf6c" stroke-width="8"/><path d="M6 40v44M20 40v44" stroke="#2a9150" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 8"/><circle cx="13" cy="19" r="6" fill="#ff5a63" stroke="#2b2233" stroke-width="3"/><path d="M-9 90h44l-5 34h-34z" fill="#ff8a5c" stroke="#2b2233" stroke-width="4" stroke-linejoin="round"/><path d="M-13 86h52v12h-52z" fill="#ffa57e" stroke="#2b2233" stroke-width="4" stroke-linejoin="round"/></g><g transform="translate(252 0)"><path d="M0 92V34a13 13 0 0 1 26 0v58zM0 72h-7a9 9 0 0 1-9-9V52M26 64h7a9 9 0 0 0 9-9V44" fill="none" stroke="#2b2233" stroke-width="17" stroke-linecap="round"/><path d="M0 72h-7a9 9 0 0 1-9-9V52M26 64h7a9 9 0 0 0 9-9V44" fill="none" stroke="#3fbf6c" stroke-width="10" stroke-linecap="round"/><path d="M0 92V34a13 13 0 0 1 26 0v58z" fill="#3fbf6c" stroke="#3fbf6c" stroke-width="8"/><path d="M6 40v44M20 40v44" stroke="#2a9150" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 8"/><circle cx="13" cy="19" r="6" fill="#ff5a63" stroke="#2b2233" stroke-width="3"/><path d="M-9 90h44l-5 34h-34z" fill="#ff8a5c" stroke="#2b2233" stroke-width="4" stroke-linejoin="round"/><path d="M-13 86h52v12h-52z" fill="#ffa57e" stroke="#2b2233" stroke-width="4" stroke-linejoin="round"/></g></svg>
   <p>MM4Games (Mohammed Medoukh) · <a href="mailto:mm4games2020@gmail.com">mm4games2020@gmail.com</a></p>
 </footer>
+<script>
+(function(){
+  // tap Tama: a happy little hop
+  var t=document.getElementById('tama'), timer;
+  t.addEventListener('click',function(){ t.classList.remove('joy'); void t.offsetWidth; t.classList.add('joy'); clearTimeout(timer); timer=setTimeout(function(){t.classList.remove('joy')},1500); });
+})();
+</script>
 <script>
 (function(){
   var en=document.getElementById('en'), ar=document.getElementById('ar'), be=document.getElementById('btn-en'), ba=document.getElementById('btn-ar');
