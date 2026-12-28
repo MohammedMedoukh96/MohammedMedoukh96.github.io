@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MM4GAMES – Our Games</title>
-<meta name="description" content="All MM4GAMES mobile games in one place: Square Eggs, Scraper Cars Tower and Mero's Bunny, free on the App Store and Google Play.">
+<meta name="description" content="All MM4GAMES mobile games in one place: Square Eggs, Scraper Cars Tower and Mero's Bunny, free on the App Store and Google Play. Coming soon: Save Tama.">
 <meta name="theme-color" content="#2EA7FF">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -192,9 +192,21 @@
    2) Copy one { ... } block below, paste it at the TOP of the list (the first game is shown big)
       and change the texts, the App Store id (the number after "id" in its App Store link)
       and the Google Play package (the text after "id=" in its Google Play link).
-   3) No store link yet? Leave ios / android empty ("") and it shows "Coming soon".
+   3) No store link yet? Leave ios / android empty ("") and it shows "Coming soon" (or the text in "soon").
    ===================================================================== */
 const GAMES = [
+  {
+    id: 'save-tama',
+    icon: 'assets/games/save-tama.png',
+    name:  { en: 'Save Tama', ar: 'أنقذ تاما' },
+    label: { en: 'COMING SOON', ar: 'قريبًا' },
+    tag:   { en: 'Draw one line to protect a cheeky cat from lemons, drones and gravity.', ar: 'ارسم خطًا واحدًا يحمي قطة مشاكسة من الليمون والطائرات المسيّرة والجاذبية.' },
+    note:  { en: '160 drawing puzzles in 8 places. Free, with no ads.', ar: '160 لغز رسم في 8 أماكن. مجانية وبلا إعلانات.' },
+    soon:  { en: 'On iPhone and Android soon', ar: 'قريبًا على آيفون وأندرويد' },
+    // RELEASE DAY: fill in each store when the game is live there (the badges appear) and change the label to NEW GAME / لعبة جديدة
+    ios: '',       // '6852855724'
+    android: '',   // 'com.MM4Games.SaveTama'
+  },
   {
     id: 'square-eggs',
     icon: 'assets/games/square-eggs.webp',
@@ -298,7 +310,7 @@ function render() {
     if (g.android) links.push({ os: 'android', node: badge(playUrl(g.android), 'assets/img/google-play-badge.png', T.play[lang] + ' – ' + g.name.en, 135, 40) });
     if (isAndroid) links.sort((a, b) => (a.os === 'android' ? -1 : 0) - (b.os === 'android' ? -1 : 0));   // the visitor's own store first
     links.forEach((x) => b.appendChild(x.node));
-    if (!links.length) b.appendChild(el('span', 'soon', T.soon[lang]));
+    if (!links.length) b.appendChild(el('span', 'soon', (g.soon || T.soon)[lang]));
     card.appendChild(body);
     card.appendChild(b);                                   // badges span the whole card width
     box.appendChild(card);
