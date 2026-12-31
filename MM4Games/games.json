@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-24",
+  "updated": "2026-12-31",
   "games": [
     {
       "id": "square-eggs",
@@ -9,7 +9,7 @@
         "en": "Tap to lay square eggs and stack your way up!",
         "ar": "المس الشاشة لتضع بيضًا مربعًا وكدّسه لتصعد!"
       },
-      "icon": "https://mohammedmedoukh96.github.io/MM4Games/assets/games/square-eggs.png?v=c3a5b43c",
+      "icon": "https://mohammedmedoukh96.github.io/MM4Games/assets/games/square-eggs.png?v=9f00d8e6",
       "ios": "6741331299",
       "iosLive": true,
       "android": "com.MM4Games.squareEggs",
@@ -23,13 +23,12 @@
         "en": "Drop scrap cars from the crane, stack them just right and build a huge tower!",
         "ar": "أسقِط سيارات الخردة من الرافعة، رُصّها بدقة وابنِ أعلى برج!"
       },
-      "icon": "https://mohammedmedoukh96.github.io/MM4Games/assets/games/scraper-cars-tower.png?v=70d642ff",
+      "icon": "https://mohammedmedoukh96.github.io/MM4Games/assets/games/scraper-cars-tower.png?v=ec789786",
       "ios": "6743801776",
       "iosLive": true,
       "android": "com.MM4Games.ScraperCarsTower",
       "androidLive": true,
-      "hidden": false,
-      "iconHoldUntilVersion": "2.0.0"
+      "hidden": false
     },
     {
       "id": "meros-bunny",
@@ -43,6 +42,20 @@
       "iosLive": true,
       "android": "com.MM4Games.merosbunny",
       "androidLive": true,
+      "hidden": false
+    },
+    {
+      "id": "save-tama-paws-in-peril",
+      "name": "Save Tama: Paws in Peril",
+      "tag": {
+        "en": "Tama is a cat.",
+        "ar": ""
+      },
+      "icon": "https://mohammedmedoukh96.github.io/MM4Games/assets/games/save-tama-paws-in-peril.png?v=cc30c0f9",
+      "ios": "6852855724",
+      "iosLive": true,
+      "android": "",
+      "androidLive": false,
       "hidden": false
     }
   ]
