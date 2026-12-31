@@ -36,14 +36,13 @@ body { margin:0; min-height:100vh; display:flex; flex-direction:column; color:va
 .lead-ar { margin:0 0 14px; font:800 23px/1.5 "BalooAr", Tahoma, sans-serif; }
 .free { margin:0 0 4px; color:var(--soft); font-size:16px; }
 /* Official store badges, unmodified (Apple: black badge, App Store first, clear space = 1/4 height;
-   Google: same height or larger). Both shown 56 px high. Google's PNG has 41 px transparent padding on a
-   646x250 image (inner badge 564x168), so it is drawn 83.3 px high with -13.7 px margins. */
+   Google: same height or larger). Both shown 56 px high. */
 .badges { display:flex; flex-wrap:wrap; justify-content:center; align-items:flex-start; gap:18px 22px; margin:18px 0 10px; }
 .badge { display:flex; flex-direction:column; align-items:center; gap:8px; text-decoration:none; color:var(--soft); font-size:14px; line-height:1.2; border-radius:12px; }
 .badge[hidden], .soon[hidden] { display:none; }
 .badge img { display:block; height:56px; width:auto; }
 .badge.gp .art { display:block; height:56px; overflow:visible; }
-.badge.gp img { height:83.33px; margin:-13.67px; }
+
 .badge:focus-visible, a:focus-visible { outline:3px solid #3b1d5e; outline-offset:6px; }
 .badge:active img { transform:translateY(2px); }
 .soon { margin:12px 0 0; padding:10px 16px; border:3px solid var(--ink); border-radius:18px; background:#dff6ee; font-size:16px; }
@@ -79,13 +78,13 @@ body { margin:0; min-height:100vh; display:flex; flex-direction:column; color:va
 
     <div class="badges">
       <a id="ios" class="badge" hidden href="https://apps.apple.com/app/id6852855724">
-        <img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us"
+        <img src="/MM4Games/assets/img/app-store-badge.svg"
              width="168" height="56" alt="Download on the App Store">
         <span>iPhone &amp; iPad</span>
       </a>
       <a id="and" class="badge gp" href="https://play.google.com/store/apps/details?id=com.MM4Games.SaveTama">
-        <span class="art"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png"
-             width="215" height="83" alt="Get it on Google Play"></span>
+        <span class="art"><img src="/MM4Games/assets/img/google-play-badge.png"
+             width="188" height="56" alt="Get it on Google Play"></span>
         <span>Android</span>
       </a>
     </div>
