@@ -48,14 +48,14 @@
       "id": "save-tama-paws-in-peril",
       "name": "Save Tama: Paws in Peril",
       "tag": {
-        "en": "Tama is a cat.",
-        "ar": ""
+        "en": "A bowling ball is falling on Tama. Can you save her with one line?",
+        "ar": "كرة بولينج تسقط على تاما! هل تنقذها بخط واحد؟"
       },
       "icon": "https://mohammedmedoukh96.github.io/MM4Games/assets/games/save-tama-paws-in-peril.png?v=cc30c0f9",
       "ios": "6852855724",
       "iosLive": true,
-      "android": "",
-      "androidLive": false,
+      "android": "com.MM4Games.SaveTama",
+      "androidLive": true,
       "hidden": false
     }
   ]
