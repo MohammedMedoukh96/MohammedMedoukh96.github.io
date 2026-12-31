@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Save Tama: Paws in Peril – free puzzle game</title>
+<meta name="description" content="Draw one line and save Tama, a mischievous cat. 160 puzzles, free on iPhone, iPad and Android, with no ads.">
+<link rel="canonical" href="https://mohammedmedoukh96.github.io/save-tama/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mohammedmedoukh96.github.io/save-tama/">
+<meta property="og:title" content="Save Tama: Paws in Peril">
+<meta property="og:description" content="Draw one line and save the cat. 160 levels. Free. No ads.">
+<meta property="og:image" content="https://mohammedmedoukh96.github.io/save-tama/privacy/icon.png">
+<meta name="twitter:card" content="summary">
+<meta name="apple-itunes-app" content="app-id=6852855724">
+<meta name="theme-color" content="#b9ecdc">
+<link rel="icon" type="image/png" href="privacy/icon.png">
+<link rel="apple-touch-icon" href="privacy/icon.png">
+<link rel="preload" href="privacy/fonts/luckiest-guy.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family:"LuckiestGuy"; src:url("privacy/fonts/luckiest-guy.woff2") format("woff2"); font-display:swap; }
+@font-face { font-family:"BalooAr"; src:url("privacy/fonts/baloo-ar.woff2") format("woff2"); font-weight:800; font-display:swap;
+  unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC; }
+:root { --ink:#2b2233; --soft:#6b5a48; --mint:#b9ecdc; --mint-2:#c9f2e5; --wood:#e3b283; --wood-2:#cf9a69; --paper:#fff8e8; color-scheme:light; }
+* { box-sizing:border-box; }
+html { background:var(--wood); -webkit-text-size-adjust:100%; }
+body { margin:0; min-height:100vh; display:flex; flex-direction:column; color:var(--ink); overflow-x:hidden;
+  font:600 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Arabic", Tahoma, sans-serif;
+  background:repeating-linear-gradient(90deg, var(--mint) 0 44px, var(--mint-2) 44px 88px); }
+.wrap { position:relative; width:100%; max-width:560px; margin:0 auto; padding:18px 16px 0; text-align:center; }
+.logo { display:block; width:min(82%, 340px); height:auto; margin:0 auto; }
+/* Tama sits on the edge of the card */
+.tama { position:relative; z-index:1; display:block; width:168px; height:168px; margin:-22px auto -20px; }
+.card { position:relative; background:var(--paper); border:4px solid var(--ink); border-radius:30px; padding:30px 20px 22px;
+  box-shadow:inset 0 0 0 5px #ffe3a8, 0 9px 0 #b98a4a, 0 13px 0 var(--ink); }
+.lead { margin:0 0 6px; font:400 clamp(19px, 5.7vw, 26px)/1.25 "LuckiestGuy", Impact, sans-serif; letter-spacing:.02em; text-transform:uppercase; }
+.lead-ar { margin:0 0 14px; font:800 23px/1.5 "BalooAr", Tahoma, sans-serif; }
+.free { margin:0 0 4px; color:var(--soft); font-size:16px; }
+/* Official store badges, unmodified (Apple: black badge, App Store first, clear space = 1/4 height;
+   Google: same height or larger). Both shown 56 px high. */
+.badges { display:flex; flex-wrap:wrap; justify-content:center; align-items:flex-start; gap:18px 22px; margin:18px 0 10px; }
+.badge { display:flex; flex-direction:column; align-items:center; gap:8px; text-decoration:none; color:var(--soft); font-size:14px; line-height:1.2; border-radius:12px; }
+.badge img { display:block; height:56px; width:auto; }
+.badge.gp .art { display:block; height:56px; overflow:visible; }
+
+.badge:focus-visible, a:focus-visible { outline:3px solid #3b1d5e; outline-offset:6px; }
+.badge:active img { transform:translateY(2px); }
+.status { min-height:1.6em; margin:4px 0 0; color:var(--soft); font-size:15px; }
+.hint { display:none; margin:14px 0 4px; padding:14px 16px; border-radius:18px; background:#fff; border:3px dashed #ffb01f; text-align:left; font-size:16px; }
+.hint.show { display:block; }
+.hint p { margin:4px 0; }
+.hint .ar { text-align:right; }
+.hint b { white-space:nowrap; }
+.qr { display:none; margin:14px 0 0; }
+.qr.show { display:block; }
+.qr svg { border:3px solid var(--ink); border-radius:14px; }
+.qr p { margin:6px 0 0; color:var(--soft); font-size:15px; }
+.ground { flex:1; margin-top:-70px; padding:120px 16px 30px; text-align:center; border-top:14px solid #fff7e6;
+  background:repeating-linear-gradient(180deg, transparent 0 77px, var(--wood-2) 77px 80px), var(--wood); }
+.ground a { color:var(--ink); }
+@media (prefers-reduced-motion:no-preference) {
+  .tama { transform-origin:50% 95%; animation:breathe 3.4s ease-in-out infinite; }
+  @keyframes breathe { 50% { transform:scale(1.012,.985); } }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <img class="logo" src="logo.webp" width="800" height="679" alt="Save Tama: Paws in Peril">
+  <img class="tama" src="privacy/tama.svg" width="168" height="168" alt="">
+  <main class="card">
+    <p class="lead">Draw one line. Save the cat!</p>
+    <p class="lead-ar" lang="ar" dir="rtl">ارسم خطًا واحدًا وأنقذ القطة!</p>
+    <p class="free">160 levels. Free. No ads.</p>
+    <p class="free" lang="ar" dir="rtl">160 مرحلة، مجانية وبلا إعلانات.</p>
+
+    <div class="badges">
+      <a id="ios" class="badge" href="https://apps.apple.com/app/id6852855724">
+        <img src="/MM4Games/assets/img/app-store-badge.svg"
+             width="168" height="56" alt="Download on the App Store">
+        <span>iPhone &amp; iPad</span>
+      </a>
+      <a id="and" class="badge gp" href="https://play.google.com/store/apps/details?id=com.MM4Games.SaveTama">
+        <span class="art"><img src="/MM4Games/assets/img/google-play-badge.png"
+             width="188" height="56" alt="Get it on Google Play"></span>
+        <span>Android</span>
+      </a>
+    </div>
+
+    <p id="status" class="status" aria-live="polite"></p>
+
+    <div id="hint" class="hint" role="note">
+      <p>Nothing opened? Tap <b>⋯</b> or <b>⋮</b> at the top of the screen, choose <b>Open in browser</b>, then tap the button again.</p>
+      <p class="ar" lang="ar" dir="rtl">لم يُفتح المتجر؟ اضغط <b>⋯</b> أو <b>⋮</b> أعلى الشاشة، واختر <b>الفتح في المتصفح</b>، ثم اضغط الزر مرة أخرى.</p>
+    </div>
+
+    <div id="qr" class="qr">
+      <svg viewBox="0 0 37 37" width="168" height="168" role="img" aria-label="QR code"><rect width="37" height="37" fill="#fff"/><path d="M2,2h1v1h-1zM3,2h1v1h-1zM4,2h1v1h-1zM5,2h1v1h-1zM6,2h1v1h-1zM7,2h1v1h-1zM8,2h1v1h-1zM11,2h1v1h-1zM12,2h1v1h-1zM13,2h1v1h-1zM14,2h1v1h-1zM16,2h1v1h-1zM19,2h1v1h-1zM20,2h1v1h-1zM23,2h1v1h-1zM24,2h1v1h-1zM28,2h1v1h-1zM29,2h1v1h-1zM30,2h1v1h-1zM31,2h1v1h-1zM32,2h1v1h-1zM33,2h1v1h-1zM34,2h1v1h-1zM2,3h1v1h-1zM8,3h1v1h-1zM10,3h1v1h-1zM11,3h1v1h-1zM13,3h1v1h-1zM15,3h1v1h-1zM16,3h1v1h-1zM19,3h1v1h-1zM20,3h1v1h-1zM22,3h1v1h-1zM28,3h1v1h-1zM34,3h1v1h-1zM2,4h1v1h-1zM4,4h1v1h-1zM5,4h1v1h-1zM6,4h1v1h-1zM8,4h1v1h-1zM10,4h1v1h-1zM11,4h1v1h-1zM13,4h1v1h-1zM14,4h1v1h-1zM15,4h1v1h-1zM17,4h1v1h-1zM18,4h1v1h-1zM20,4h1v1h-1zM22,4h1v1h-1zM23,4h1v1h-1zM24,4h1v1h-1zM28,4h1v1h-1zM30,4h1v1h-1zM31,4h1v1h-1zM32,4h1v1h-1zM34,4h1v1h-1zM2,5h1v1h-1zM4,5h1v1h-1zM5,5h1v1h-1zM6,5h1v1h-1zM8,5h1v1h-1zM10,5h1v1h-1zM12,5h1v1h-1zM13,5h1v1h-1zM20,5h1v1h-1zM23,5h1v1h-1zM24,5h1v1h-1zM25,5h1v1h-1zM26,5h1v1h-1zM28,5h1v1h-1zM30,5h1v1h-1zM31,5h1v1h-1zM32,5h1v1h-1zM34,5h1v1h-1zM2,6h1v1h-1zM4,6h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1zM8,6h1v1h-1zM13,6h1v1h-1zM14,6h1v1h-1zM15,6h1v1h-1zM17,6h1v1h-1zM19,6h1v1h-1zM20,6h1v1h-1zM21,6h1v1h-1zM22,6h1v1h-1zM25,6h1v1h-1zM28,6h1v1h-1zM30,6h1v1h-1zM31,6h1v1h-1zM32,6h1v1h-1zM34,6h1v1h-1zM2,7h1v1h-1zM8,7h1v1h-1zM13,7h1v1h-1zM18,7h1v1h-1zM19,7h1v1h-1zM20,7h1v1h-1zM22,7h1v1h-1zM24,7h1v1h-1zM28,7h1v1h-1zM34,7h1v1h-1zM2,8h1v1h-1zM3,8h1v1h-1zM4,8h1v1h-1zM5,8h1v1h-1zM6,8h1v1h-1zM7,8h1v1h-1zM8,8h1v1h-1zM10,8h1v1h-1zM12,8h1v1h-1zM14,8h1v1h-1zM16,8h1v1h-1zM18,8h1v1h-1zM20,8h1v1h-1zM22,8h1v1h-1zM24,8h1v1h-1zM26,8h1v1h-1zM28,8h1v1h-1zM29,8h1v1h-1zM30,8h1v1h-1zM31,8h1v1h-1zM32,8h1v1h-1zM33,8h1v1h-1zM34,8h1v1h-1zM10,9h1v1h-1zM11,9h1v1h-1zM12,9h1v1h-1zM13,9h1v1h-1zM14,9h1v1h-1zM24,9h1v1h-1zM2,10h1v1h-1zM8,10h1v1h-1zM10,10h1v1h-1zM11,10h1v1h-1zM12,10h1v1h-1zM15,10h1v1h-1zM16,10h1v1h-1zM17,10h1v1h-1zM18,10h1v1h-1zM19,10h1v1h-1zM22,10h1v1h-1zM24,10h1v1h-1zM25,10h1v1h-1zM26,10h1v1h-1zM27,10h1v1h-1zM28,10h1v1h-1zM31,10h1v1h-1zM32,10h1v1h-1zM33,10h1v1h-1zM3,11h1v1h-1zM4,11h1v1h-1zM6,11h1v1h-1zM7,11h1v1h-1zM9,11h1v1h-1zM10,11h1v1h-1zM11,11h1v1h-1zM13,11h1v1h-1zM14,11h1v1h-1zM17,11h1v1h-1zM20,11h1v1h-1zM21,11h1v1h-1zM23,11h1v1h-1zM24,11h1v1h-1zM25,11h1v1h-1zM30,11h1v1h-1zM31,11h1v1h-1zM32,11h1v1h-1zM3,12h1v1h-1zM7,12h1v1h-1zM8,12h1v1h-1zM12,12h1v1h-1zM13,12h1v1h-1zM17,12h1v1h-1zM18,12h1v1h-1zM20,12h1v1h-1zM22,12h1v1h-1zM24,12h1v1h-1zM27,12h1v1h-1zM30,12h1v1h-1zM32,12h1v1h-1zM33,12h1v1h-1zM2,13h1v1h-1zM3,13h1v1h-1zM4,13h1v1h-1zM6,13h1v1h-1zM7,13h1v1h-1zM9,13h1v1h-1zM10,13h1v1h-1zM12,13h1v1h-1zM16,13h1v1h-1zM20,13h1v1h-1zM21,13h1v1h-1zM22,13h1v1h-1zM24,13h1v1h-1zM26,13h1v1h-1zM28,13h1v1h-1zM29,13h1v1h-1zM30,13h1v1h-1zM31,13h1v1h-1zM32,13h1v1h-1zM34,13h1v1h-1zM2,14h1v1h-1zM3,14h1v1h-1zM5,14h1v1h-1zM7,14h1v1h-1zM8,14h1v1h-1zM10,14h1v1h-1zM13,14h1v1h-1zM15,14h1v1h-1zM16,14h1v1h-1zM18,14h1v1h-1zM19,14h1v1h-1zM20,14h1v1h-1zM24,14h1v1h-1zM25,14h1v1h-1zM26,14h1v1h-1zM28,14h1v1h-1zM2,15h1v1h-1zM9,15h1v1h-1zM11,15h1v1h-1zM12,15h1v1h-1zM13,15h1v1h-1zM16,15h1v1h-1zM18,15h1v1h-1zM19,15h1v1h-1zM20,15h1v1h-1zM21,15h1v1h-1zM22,15h1v1h-1zM24,15h1v1h-1zM25,15h1v1h-1zM28,15h1v1h-1zM29,15h1v1h-1zM33,15h1v1h-1zM34,15h1v1h-1zM2,16h1v1h-1zM4,16h1v1h-1zM5,16h1v1h-1zM8,16h1v1h-1zM9,16h1v1h-1zM10,16h1v1h-1zM12,16h1v1h-1zM14,16h1v1h-1zM16,16h1v1h-1zM20,16h1v1h-1zM22,16h1v1h-1zM23,16h1v1h-1zM24,16h1v1h-1zM27,16h1v1h-1zM28,16h1v1h-1zM31,16h1v1h-1zM32,16h1v1h-1zM33,16h1v1h-1zM9,17h1v1h-1zM10,17h1v1h-1zM11,17h1v1h-1zM12,17h1v1h-1zM15,17h1v1h-1zM17,17h1v1h-1zM20,17h1v1h-1zM26,17h1v1h-1zM27,17h1v1h-1zM30,17h1v1h-1zM31,17h1v1h-1zM32,17h1v1h-1zM34,17h1v1h-1zM4,18h1v1h-1zM8,18h1v1h-1zM9,18h1v1h-1zM13,18h1v1h-1zM14,18h1v1h-1zM15,18h1v1h-1zM16,18h1v1h-1zM19,18h1v1h-1zM20,18h1v1h-1zM21,18h1v1h-1zM24,18h1v1h-1zM26,18h1v1h-1zM27,18h1v1h-1zM29,18h1v1h-1zM30,18h1v1h-1zM34,18h1v1h-1zM2,19h1v1h-1zM4,19h1v1h-1zM6,19h1v1h-1zM9,19h1v1h-1zM10,19h1v1h-1zM14,19h1v1h-1zM15,19h1v1h-1zM16,19h1v1h-1zM17,19h1v1h-1zM18,19h1v1h-1zM19,19h1v1h-1zM21,19h1v1h-1zM22,19h1v1h-1zM23,19h1v1h-1zM25,19h1v1h-1zM28,19h1v1h-1zM31,19h1v1h-1zM32,19h1v1h-1zM34,19h1v1h-1zM3,20h1v1h-1zM4,20h1v1h-1zM6,20h1v1h-1zM8,20h1v1h-1zM10,20h1v1h-1zM11,20h1v1h-1zM14,20h1v1h-1zM16,20h1v1h-1zM17,20h1v1h-1zM21,20h1v1h-1zM22,20h1v1h-1zM25,20h1v1h-1zM26,20h1v1h-1zM28,20h1v1h-1zM29,20h1v1h-1zM31,20h1v1h-1zM32,20h1v1h-1zM33,20h1v1h-1zM34,20h1v1h-1zM3,21h1v1h-1zM4,21h1v1h-1zM5,21h1v1h-1zM9,21h1v1h-1zM13,21h1v1h-1zM14,21h1v1h-1zM16,21h1v1h-1zM17,21h1v1h-1zM18,21h1v1h-1zM19,21h1v1h-1zM20,21h1v1h-1zM22,21h1v1h-1zM24,21h1v1h-1zM26,21h1v1h-1zM27,21h1v1h-1zM30,21h1v1h-1zM31,21h1v1h-1zM32,21h1v1h-1zM34,21h1v1h-1zM2,22h1v1h-1zM3,22h1v1h-1zM4,22h1v1h-1zM6,22h1v1h-1zM8,22h1v1h-1zM10,22h1v1h-1zM15,22h1v1h-1zM16,22h1v1h-1zM17,22h1v1h-1zM18,22h1v1h-1zM22,22h1v1h-1zM24,22h1v1h-1zM25,22h1v1h-1zM26,22h1v1h-1zM29,22h1v1h-1zM30,22h1v1h-1zM31,22h1v1h-1zM2,23h1v1h-1zM3,23h1v1h-1zM5,23h1v1h-1zM6,23h1v1h-1zM7,23h1v1h-1zM9,23h1v1h-1zM11,23h1v1h-1zM12,23h1v1h-1zM14,23h1v1h-1zM16,23h1v1h-1zM18,23h1v1h-1zM19,23h1v1h-1zM20,23h1v1h-1zM21,23h1v1h-1zM22,23h1v1h-1zM25,23h1v1h-1zM29,23h1v1h-1zM30,23h1v1h-1zM31,23h1v1h-1zM2,24h1v1h-1zM4,24h1v1h-1zM5,24h1v1h-1zM6,24h1v1h-1zM7,24h1v1h-1zM8,24h1v1h-1zM9,24h1v1h-1zM11,24h1v1h-1zM13,24h1v1h-1zM16,24h1v1h-1zM17,24h1v1h-1zM18,24h1v1h-1zM20,24h1v1h-1zM22,24h1v1h-1zM23,24h1v1h-1zM24,24h1v1h-1zM26,24h1v1h-1zM27,24h1v1h-1zM28,24h1v1h-1zM30,24h1v1h-1zM31,24h1v1h-1zM33,24h1v1h-1zM2,25h1v1h-1zM4,25h1v1h-1zM5,25h1v1h-1zM11,25h1v1h-1zM14,25h1v1h-1zM15,25h1v1h-1zM16,25h1v1h-1zM21,25h1v1h-1zM27,25h1v1h-1zM32,25h1v1h-1zM33,25h1v1h-1zM2,26h1v1h-1zM3,26h1v1h-1zM5,26h1v1h-1zM6,26h1v1h-1zM8,26h1v1h-1zM10,26h1v1h-1zM11,26h1v1h-1zM13,26h1v1h-1zM14,26h1v1h-1zM15,26h1v1h-1zM16,26h1v1h-1zM17,26h1v1h-1zM18,26h1v1h-1zM20,26h1v1h-1zM21,26h1v1h-1zM22,26h1v1h-1zM25,26h1v1h-1zM26,26h1v1h-1zM27,26h1v1h-1zM28,26h1v1h-1zM29,26h1v1h-1zM30,26h1v1h-1zM31,26h1v1h-1zM34,26h1v1h-1zM10,27h1v1h-1zM11,27h1v1h-1zM15,27h1v1h-1zM17,27h1v1h-1zM18,27h1v1h-1zM21,27h1v1h-1zM22,27h1v1h-1zM26,27h1v1h-1zM30,27h1v1h-1zM32,27h1v1h-1zM34,27h1v1h-1zM2,28h1v1h-1zM3,28h1v1h-1zM4,28h1v1h-1zM5,28h1v1h-1zM6,28h1v1h-1zM7,28h1v1h-1zM8,28h1v1h-1zM12,28h1v1h-1zM15,28h1v1h-1zM16,28h1v1h-1zM17,28h1v1h-1zM20,28h1v1h-1zM22,28h1v1h-1zM25,28h1v1h-1zM26,28h1v1h-1zM28,28h1v1h-1zM30,28h1v1h-1zM32,28h1v1h-1zM33,28h1v1h-1zM2,29h1v1h-1zM8,29h1v1h-1zM12,29h1v1h-1zM13,29h1v1h-1zM14,29h1v1h-1zM17,29h1v1h-1zM25,29h1v1h-1zM26,29h1v1h-1zM30,29h1v1h-1zM31,29h1v1h-1zM32,29h1v1h-1zM33,29h1v1h-1zM34,29h1v1h-1zM2,30h1v1h-1zM4,30h1v1h-1zM5,30h1v1h-1zM6,30h1v1h-1zM8,30h1v1h-1zM11,30h1v1h-1zM12,30h1v1h-1zM13,30h1v1h-1zM14,30h1v1h-1zM15,30h1v1h-1zM16,30h1v1h-1zM20,30h1v1h-1zM24,30h1v1h-1zM26,30h1v1h-1zM27,30h1v1h-1zM28,30h1v1h-1zM29,30h1v1h-1zM30,30h1v1h-1zM31,30h1v1h-1zM33,30h1v1h-1zM2,31h1v1h-1zM4,31h1v1h-1zM5,31h1v1h-1zM6,31h1v1h-1zM8,31h1v1h-1zM11,31h1v1h-1zM12,31h1v1h-1zM13,31h1v1h-1zM14,31h1v1h-1zM18,31h1v1h-1zM21,31h1v1h-1zM22,31h1v1h-1zM23,31h1v1h-1zM24,31h1v1h-1zM25,31h1v1h-1zM27,31h1v1h-1zM29,31h1v1h-1zM30,31h1v1h-1zM31,31h1v1h-1zM33,31h1v1h-1zM34,31h1v1h-1zM2,32h1v1h-1zM4,32h1v1h-1zM5,32h1v1h-1zM6,32h1v1h-1zM8,32h1v1h-1zM11,32h1v1h-1zM13,32h1v1h-1zM14,32h1v1h-1zM18,32h1v1h-1zM21,32h1v1h-1zM22,32h1v1h-1zM23,32h1v1h-1zM27,32h1v1h-1zM29,32h1v1h-1zM30,32h1v1h-1zM33,32h1v1h-1zM34,32h1v1h-1zM2,33h1v1h-1zM8,33h1v1h-1zM11,33h1v1h-1zM12,33h1v1h-1zM13,33h1v1h-1zM16,33h1v1h-1zM17,33h1v1h-1zM18,33h1v1h-1zM20,33h1v1h-1zM21,33h1v1h-1zM24,33h1v1h-1zM25,33h1v1h-1zM27,33h1v1h-1zM28,33h1v1h-1zM29,33h1v1h-1zM30,33h1v1h-1zM31,33h1v1h-1zM32,33h1v1h-1zM2,34h1v1h-1zM3,34h1v1h-1zM4,34h1v1h-1zM5,34h1v1h-1zM6,34h1v1h-1zM7,34h1v1h-1zM8,34h1v1h-1zM10,34h1v1h-1zM16,34h1v1h-1zM19,34h1v1h-1zM20,34h1v1h-1zM24,34h1v1h-1zM25,34h1v1h-1zM26,34h1v1h-1zM27,34h1v1h-1zM29,34h1v1h-1zM31,34h1v1h-1zM33,34h1v1h-1z" fill="#2b2233"/></svg>
+      <p>On a computer? Scan with your phone.</p>
+      <p lang="ar" dir="rtl">امسح الرمز بهاتفك.</p>
+    </div>
+  </main>
+</div>
+<footer class="ground"><a href="/">MM4Games</a> &middot; <a href="privacy/">Privacy Policy</a></footer>
+
+<script>
+(function () {
+  // ---- store details
+  var PKG = "com.MM4Games.SaveTama";
+  var APPLE_ID = "6852855724";
+  var APPLE_PT = "";   // App Store Connect provider token (Analytics > Campaigns). Empty = no campaign tracking on iOS.
+
+  // ---- where the visitor came from: ?src=instagram&c=launch2  (letters, digits, - and _ only)
+  var q = new URLSearchParams(location.search);
+  function clean(v, d) { v = (v || "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 24); return v || d; }
+  var src = clean(q.get("src"), "direct");
+  var camp = clean(q.get("c"), "launch");
+
+  var ua = navigator.userAgent || "";
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var isAndroid = /Android/i.test(ua);
+  // in-app browsers of social apps (Instagram, Facebook, Messenger, TikTok, X, Threads, Snapchat, LINE)
+  var inApp = /Instagram|FBAN|FBAV|FB_IAB|FBIOS|Messenger|musical_ly|Bytedance|TikTok|Twitter|Threads|Barcelona|Snapchat|Line\//i.test(ua);
+
+  var appleQuery = APPLE_PT ? "?pt=" + APPLE_PT + "&ct=" + encodeURIComponent(src + "-" + camp) + "&mt=8" : "";
+  var appleUrl = "https://apps.apple.com/app/id" + APPLE_ID + appleQuery;
+  var appleScheme = "itms-apps://apps.apple.com/app/id" + APPLE_ID + appleQuery;
+  var referrer = "utm_source=" + src + "&utm_medium=social&utm_campaign=" + camp;
+  var playUrl = "https://play.google.com/store/apps/details?id=" + PKG + "&referrer=" + encodeURIComponent(referrer);
+  var playIntent = "intent://details?id=" + PKG + "&referrer=" + encodeURIComponent(referrer) +
+                   "#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=" +
+                   encodeURIComponent(playUrl) + ";end";
+
+  var iosBtn = document.getElementById("ios"), andBtn = document.getElementById("and");
+  var status = document.getElementById("status"), hint = document.getElementById("hint");
+  iosBtn.href = appleUrl;
+  andBtn.href = playUrl;
+
+  var hintTimer = 0;
+  function watch() {
+    // if the page is still visible a moment later, the store didn't open: show how to leave the in-app browser
+    clearTimeout(hintTimer);
+    hintTimer = setTimeout(function () {
+      if (!document.hidden) { hint.classList.add("show"); status.textContent = ""; }
+    }, 1800);
+  }
+  document.addEventListener("visibilitychange", function () { if (document.hidden) clearTimeout(hintTimer); });
+
+  function openIOS() {
+    status.textContent = "Opening the App Store…";
+    if (inApp) { location.href = appleScheme; watch(); }
+    else { location.href = appleUrl; }
+  }
+  function openAndroid() {
+    status.textContent = "Opening Google Play…";
+    location.href = playIntent;   // opens the Play Store app; falls back to the web page by itself
+    if (inApp) watch();
+  }
+
+  // ---- visit + tap counter (GoatCounter: no cookies, no personal data, counts only)
+  function gc(o) {
+    var t = 0;
+    (function send() {
+      if (window.goatcounter && window.goatcounter.count) { window.goatcounter.count(o); }
+      else if (t++ < 20) { setTimeout(send, 150); }
+    })();
+  }
+  gc({ path: "/save-tama/" + src, title: "Visit \u00b7 " + src });
+  iosBtn.addEventListener("click", function () { gc({ path: "tap-appstore-" + src, title: "App Store tap \u00b7 " + src, event: true }); });
+  andBtn.addEventListener("click", function () { gc({ path: "tap-googleplay-" + src, title: "Google Play tap \u00b7 " + src, event: true }); });
+
+  iosBtn.addEventListener("click", function (e) { if (isIOS) { e.preventDefault(); setTimeout(openIOS, 120); } });
+  andBtn.addEventListener("click", function (e) { if (isAndroid) { e.preventDefault(); setTimeout(openAndroid, 120); } });
+
+  // Apple asks for the App Store badge first in a lineup, so the order stays the same on every device
+  if (!isIOS && !isAndroid) document.getElementById("qr").classList.add("show");
+
+  // No automatic store opening: the visitor sees the page first and taps the store badge themselves.
+})();
+</script>
+<script>
+  window.goatcounter = { no_onload: true };
+</script>
+<script data-goatcounter="https://mm4games.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
