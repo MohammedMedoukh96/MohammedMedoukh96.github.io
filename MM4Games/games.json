@@ -56,7 +56,7 @@
       "iosLive": true,
       "android": "com.MM4Games.merosbunny",
       "androidLive": true,
-      "hidden": false
+      "hidden": true
     }
   ]
 }

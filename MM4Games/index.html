@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MM4GAMES – Our Games</title>
-<meta name="description" content="All MM4GAMES mobile games in one place: Save Tama, Square Eggs, Scraper Cars Tower and Mero's Bunny, free on the App Store and Google Play.">
+<meta name="description" content="All MM4GAMES mobile games in one place: Save Tama, Square Eggs and Scraper Cars Tower, free on the App Store and Google Play.">
 <meta name="theme-color" content="#2EA7FF">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -228,6 +228,7 @@ const GAMES = [
   },
   {
     id: 'meros-bunny',
+    hidden: true,   // hidden until its educational update is published; delete this line to show it again (and set "hidden": false in games.json)
     // replace with a local file (assets/games/meros-bunny.webp) when you have it
     icon: 'https://play-lh.googleusercontent.com/ZNABZ4YoOEygNr6MA0rh4vpjjQeuDHXNGSr1w1qBINcxHAODewbI1BW-ZGclKa6w6dP_xa1Ea4iRzsi36fcONQ=s256',
     name: { en: "Mero's Bunny", ar: "Mero's Bunny" },
@@ -294,7 +295,7 @@ function iconFor(g) {
 function render() {
   const box = document.getElementById('games');
   box.textContent = '';
-  GAMES.forEach((g, i) => {
+  GAMES.filter((g) => !g.hidden).forEach((g, i) => {
     const card = el('article', 'card' + (i === 0 ? ' featured' : ''));
     if (g.label) { const l = el('span', 'label', g.label[lang]); l.lang = lang; card.appendChild(l); }
     card.appendChild(iconFor(g));
